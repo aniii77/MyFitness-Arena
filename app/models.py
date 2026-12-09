@@ -43,7 +43,7 @@ class Membership(Base):
     renewed_on: Mapped[date] = mapped_column(Date)          # server's IST date when admin renewed
     gap_days: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     is_continuation: Mapped[bool] = mapped_column(default=False, server_default="false")
-    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # pending your OK
+    
 
     __table_args__ = (
         CheckConstraint("end_date >= start_date", name="ck_membership_dates"),
