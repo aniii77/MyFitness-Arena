@@ -10,5 +10,14 @@ class Settings(BaseSettings):
     grace_days: int = 0
     admin_email: str = ""
     timezone: str = "Asia/Kolkata"
+    cookie_secure: bool = False          # True in production (HTTPS)
+    member_session_hours: int = 168
+    admin_session_hours: int = 8
+    cors_origins: str = "http://localhost:5173"
+    default_region: str = "IN"
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
 settings = Settings()
